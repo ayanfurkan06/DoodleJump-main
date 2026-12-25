@@ -55,7 +55,6 @@ public class PlayerController : MonoBehaviour
             if (AudioManager.Instance != null)
             {
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.useFuelSound);
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.windStormSound);
             }
             if (ScreenEffectManager.Instance != null) ScreenEffectManager.Instance.SetWindEffectActive(true);
         }

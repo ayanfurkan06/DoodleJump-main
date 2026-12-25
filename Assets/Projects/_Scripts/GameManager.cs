@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     private float highestY = 0f;
     private int highScore = 0;
     private bool isGameOver = false;
+    private bool rekorSesiCaldi = false;
     public static GameManager Instance;
 
     void Awake()
@@ -35,6 +36,16 @@ public class GameManager : MonoBehaviour
         {
             highestY = playerTransform.position.y;
             scoreText.text = Mathf.RoundToInt(highestY).ToString();
+
+            // Rekor geçildiği an sesi bir kez çal
+            if (!rekorSesiCaldi && highScore > 0 && Mathf.RoundToInt(highestY) > highScore)
+            {
+                rekorSesiCaldi = true;
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.highScoreSound);
+                }
+            }
         }
 
         if (playerTransform.position.y < Camera.main.transform.position.y - 7f)
@@ -53,25 +64,15 @@ public class GameManager : MonoBehaviour
 
         int finalScore = Mathf.RoundToInt(highestY);
 
-        // --- GÜNCELLENEN ALAN: REKOR KONTROLÜ VE SES TETİKLEMESİ ---
         if (finalScore > highScore)
         {
             PlayerPrefs.SetInt("HighScore", finalScore);
             PlayerPrefs.Save();
-
-            // Yeni rekor kırıldıysa coşkulu rekor sesini çal
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.highScoreSound);
-            }
         }
-        else
+
+        if (AudioManager.Instance != null)
         {
-            // Rekor kırılmadıysa normal oyun bitti sesini çal
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
-            }
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
         }
     }
 
@@ -98,23 +99,15 @@ public class GameManager : MonoBehaviour
 
         int finalScore = Mathf.RoundToInt(highestY);
 
-        // --- GÜNCELLENEN ALAN: GECİKMELİ ÖLÜMDE REKOR KONTROLÜ ---
         if (finalScore > highScore)
         {
             PlayerPrefs.SetInt("HighScore", finalScore);
             PlayerPrefs.Save();
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.highScoreSound);
-            }
         }
-        else
+
+        if (AudioManager.Instance != null)
         {
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
-            }
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
         }
     }
 
@@ -122,7 +115,7 @@ public class GameManager : MonoBehaviour
     {
         if (AudioManager.Instance != null)
         {
-            // YENİ EKLENEN: Önce çalan Game Over sesini anında durdur
+            // Önce çalan Game Over sesini anında durdur
             AudioManager.Instance.StopAllSFX();
 
             // Sonra buton tıklama sesini çal
@@ -133,12 +126,11 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-
     public void GoToMainMenu()
     {
         if (AudioManager.Instance != null)
         {
-            // YENİ EKLENEN: Önce çalan Game Over sesini anında durdur
+            // Önce çalan Game Over sesini anında durdur
             AudioManager.Instance.StopAllSFX();
 
             // Sonra buton tıklama sesini çal

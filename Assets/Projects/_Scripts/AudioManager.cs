@@ -4,127 +4,88 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance;
 
-    [Header("Müzik Kaynağı")]
-    public AudioSource bgmSource; // Arka plan müziği için
+    [Header("Müzik")]
+    public AudioClip bgmClip;
+    [Range(0f, 1f)] public float musicVolume = 0.5f;
 
-    [Header("Ses Efektleri (AudioSource)")]
-    public AudioSource jumpSound;
-    public AudioSource springSound;
-    public AudioSource collectHealthSound;
-    public AudioSource takeDamageSound;
-    public AudioSource gameOverSound;
-    public AudioSource buttonClickSound;
+    [Header("Ses Efektleri")]
+    public AudioClip jumpSound;
+    public AudioClip springSound;
+    public AudioClip collectHealthSound;
+    public AudioClip gameOverSound;
+    public AudioClip buttonClickSound;
+    public AudioClip brokenPlatformJumpSound;
+    public AudioClip enemyDeathSound;
+    public AudioClip shieldEquipSound;
+    public AudioClip shieldHitSound;
+    public AudioClip shieldBreakSound;
+    public AudioClip enemySwordSwingSound;
+    public AudioClip useFuelSound;
+    public AudioClip highScoreSound;
 
-    // --- YENİ EKLENEN SES EFEKTLERİ ---
-    public AudioSource brokenPlatformJumpSound;
-    public AudioSource enemyDeathSound;
-    public AudioSource shieldEquipSound;
-    public AudioSource shieldHitSound;
-    public AudioSource shieldBreakSound;
-    public AudioSource enemySwordSwingSound;
-    public AudioSource useFuelSound;
-    public AudioSource windStormSound;
-    public AudioSource highScoreSound;
-
-    // Tüm SFX kaynaklarını döngüye sokup susturmak/açmak için dizi
-    private AudioSource[] allSFXSources;
-
-    private bool isMutedBGM = false;
-    private bool isMutedSFX = false;
+    private AudioSource musicSource;
+    private AudioSource sfxSource;
+    private bool isMutedBGM;
+    private bool isMutedSFX;
 
     void Awake()
     {
-        // Sahneler arası geçişte müziğin kesilmemesini sağlayan Singleton mimari
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject); // Sahne değişse de bu objeyi yok etme!
-        }
-        else
+        if (Instance != null)
         {
             Destroy(gameObject);
             return;
         }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
 
-        // Hafızadaki ses tercihlerini yükle (1 = Ses Açık, 0 = Ses Kapalı)
-        isMutedBGM = PlayerPrefs.GetInt("MutedBGM", 1) == 0;
-        isMutedSFX = PlayerPrefs.GetInt("MutedSFX", 1) == 0;
+        musicSource = gameObject.AddComponent<AudioSource>();
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        sfxSource.playOnAwake = false;
+
+        isMutedBGM = PlayerPrefs.GetInt("MutedBGM", 0) == 1;
+        isMutedSFX = PlayerPrefs.GetInt("MutedSFX", 0) == 1;
     }
 
     void Start()
     {
-        // Bütün SFX'leri bir diziye atıyoruz ki tek tek kontrol etmek yerine kodumuz temiz olsun
-        allSFXSources = new AudioSource[] {
-            jumpSound, springSound, collectHealthSound, takeDamageSound, gameOverSound, buttonClickSound,
-            brokenPlatformJumpSound, enemyDeathSound, shieldEquipSound, shieldHitSound, shieldBreakSound,
-            enemySwordSwingSound, useFuelSound, windStormSound, highScoreSound
-        };
-
-        // Hafıza durumuna göre sesleri ilk açılışta ayarla
-        bgmSource.mute = isMutedBGM;
-        UpdateSFXMuteState(); // SFX'leri ayarlayan yardımcı fonksiyonumuz
-
-        // Müziği başlat
-        if (!bgmSource.isPlaying) bgmSource.Play();
+        musicSource.clip = bgmClip;
+        musicSource.loop = true;
+        musicSource.volume = musicVolume;
+        musicSource.mute = isMutedBGM;
+        musicSource.Play();
     }
 
-    // --- SES EFEKTİ ÇALMA FONKSİYONU ---
-    public void PlaySFX(AudioSource source)
+    public void PlaySFX(AudioClip clip)
     {
-        if (source != null && !isMutedSFX)
-        {
-            source.Play();
-        }
+        if (clip != null && !isMutedSFX) sfxSource.PlayOneShot(clip);
     }
 
-    // --- SFX SUSTURMA YARDIMCI FONKSİYONU ---
-    private void UpdateSFXMuteState()
+    public void StopAllSFX()
     {
-        foreach (AudioSource source in allSFXSources)
-        {
-            if (source != null)
-            {
-                source.mute = isMutedSFX;
-            }
-        }
+        sfxSource.Stop();
     }
 
-    // --- BUTONLAR İÇİN AÇMA / KAPATMA FONKSİYONLARI ---
     public bool ToggleBGM()
     {
         isMutedBGM = !isMutedBGM;
-        bgmSource.mute = isMutedBGM;
-        PlayerPrefs.SetInt("MutedBGM", isMutedBGM ? 0 : 1);
+        musicSource.mute = isMutedBGM;
+        PlayerPrefs.SetInt("MutedBGM", isMutedBGM ? 1 : 0);
         PlayerPrefs.Save();
-        PlaySFX(buttonClickSound); // Butona basınca klik sesi çal
+        PlaySFX(buttonClickSound);
         return isMutedBGM;
     }
 
     public bool ToggleSFX()
     {
         isMutedSFX = !isMutedSFX;
-        UpdateSFXMuteState(); // Tüm ses kaynaklarını sustur veya aç
-
-        PlayerPrefs.SetInt("MutedSFX", isMutedSFX ? 0 : 1);
+        if (isMutedSFX) StopAllSFX();
+        PlayerPrefs.SetInt("MutedSFX", isMutedSFX ? 1 : 0);
         PlayerPrefs.Save();
-        PlaySFX(buttonClickSound); // Butona basınca klik sesi çal
+        PlaySFX(buttonClickSound);
         return isMutedSFX;
     }
-    
-    public void StopAllSFX()
-    {
-        if (allSFXSources == null) return;
 
-        foreach (AudioSource source in allSFXSources)
-        {
-            if (source != null && source.isPlaying)
-            {
-                source.Stop();
-            }
-        }
-    }
-
-    // Mevcut durumları buton yazıları için dışarıya bildiren yardımcı fonksiyonlar
     public bool IsBGMMuted() { return isMutedBGM; }
     public bool IsSFXMuted() { return isMutedSFX; }
 }

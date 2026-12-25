@@ -28,7 +28,6 @@ public class Spring : MonoBehaviour
                 if (AudioManager.Instance != null)
                 {
                     AudioManager.Instance.PlaySFX(AudioManager.Instance.springSound);
-                    AudioManager.Instance.PlaySFX(AudioManager.Instance.windStormSound); // Rüzgar efekti çýktýðý için bu ses de çalacak
                 }
 
                 // Ezilme ve eski haline geri dönme sürecini baþlatan Coroutine fonksiyonunu çaðýrýyoruz

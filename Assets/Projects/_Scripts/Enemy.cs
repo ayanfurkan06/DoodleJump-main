@@ -76,12 +76,7 @@ public class Enemy : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             if (Time.time < nextDamageTime) return;
-
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.takeDamageSound);
-            }
-
+                       
             CameraFollow cam = Camera.main.GetComponent<CameraFollow>();
             if (cam != null)
             {
