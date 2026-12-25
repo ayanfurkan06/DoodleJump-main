@@ -19,6 +19,8 @@ public class BreakingPlatform : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioManager.Instance.brokenPlatformJumpSound);
                 }
+                PlatformDestroyer destroyer = GetComponent<PlatformDestroyer>();
+                if (destroyer != null) destroyer.SpawnReplacement();
 
                 // Platformu anında yok et
                 Destroy(gameObject);

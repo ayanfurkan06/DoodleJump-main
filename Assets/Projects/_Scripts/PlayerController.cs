@@ -199,14 +199,7 @@ public class PlayerController : MonoBehaviour
         {
             playerEyeSpriteRenderer.sprite = deadEyeSprite;
         }
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(AudioManager.Instance.gameOverSound);
-        }
-
-       
-
+               
         if (_animator != null) _animator.enabled = false;
 
         Collider2D[] extColliders = GetComponents<Collider2D>();

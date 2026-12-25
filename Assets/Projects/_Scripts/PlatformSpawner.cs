@@ -34,6 +34,7 @@ public class PlatformSpawner : MonoBehaviour
     [Range(0, 100)] public int shieldSpawnChance = 15; 
 
     private Vector3 spawnPosition = new Vector3();
+    private bool lastWasBreaking = false;
 
     void Start()
     {
@@ -41,25 +42,27 @@ public class PlatformSpawner : MonoBehaviour
 
         for (int i = 0; i < platformCount; i++)
         {
-            spawnPosition.y += Random.Range(minY, maxY);
+            spawnPosition.y += GetGap();
             spawnPosition.x = Random.Range(-spawnWidth, spawnWidth);
 
             GameObject chosenPrefab = (i == 0) ? platformPrefabs[0] : GetRandomPlatform();
             GameObject newPlatform = Instantiate(chosenPrefab, spawnPosition, Quaternion.identity);
 
             newPlatform.AddComponent<PlatformDestroyer>();
+            SetMovingSpeed(newPlatform);
         }
     }
 
     public void SpawnNewPlatform()
     {
-        spawnPosition.y += Random.Range(minY, maxY);
+        spawnPosition.y += GetGap();
         spawnPosition.x = Random.Range(-spawnWidth, spawnWidth);
 
         GameObject chosenPrefab = GetRandomPlatform();
         GameObject newPlatform = Instantiate(chosenPrefab, spawnPosition, Quaternion.identity);
 
         newPlatform.AddComponent<PlatformDestroyer>();
+        SetMovingSpeed(newPlatform);
 
         // --- YAY ÜRETİMİ ---
         if (chosenPrefab == platformPrefabs[0] && Random.Range(0, 100) < 15)
@@ -120,11 +123,47 @@ public class PlatformSpawner : MonoBehaviour
         }
     }
 
+    private int GetTier()
+    {
+        float y = spawnPosition.y;
+        if (y < 100) return 0;
+        if (y < 250) return 1;
+        if (y < 450) return 2;
+        if (y < 700) return 3;
+        return 4;
+    }
+
+    private float GetGap()
+    {
+        float[] min = { 0.8f, 1.0f, 1.3f, 1.6f, 1.8f };
+        float[] max = { 1.4f, 1.8f, 2.3f, 2.7f, 3.0f };
+        int t = GetTier();
+        return Random.Range(min[t], max[t]);
+    }
+
+    private void SetMovingSpeed(GameObject platform)
+    {
+        float[] speeds = { 1.5f, 2f, 2.5f, 3f, 3.2f };
+        MovingPlatform moving = platform.GetComponent<MovingPlatform>();
+        if (moving != null) moving.speed = speeds[GetTier()];
+    }
+
     private GameObject GetRandomPlatform()
     {
+        int[] normal = { 85, 72, 60, 50, 42 };
+        int[] mover = { 10, 16, 22, 28, 33 };
+        int t = GetTier();
         int chance = Random.Range(0, 100);
-        if (chance < 60) return platformPrefabs[0];
-        else if (chance < 80) return platformPrefabs[1];
-        else return platformPrefabs[2];
+
+        // İki kırılan platform art arda gelmesin
+        if (chance >= normal[t] + mover[t] && !lastWasBreaking)
+        {
+            lastWasBreaking = true;
+            return platformPrefabs[2];
+        }
+
+        lastWasBreaking = false;
+        if (chance >= normal[t] && chance < normal[t] + mover[t]) return platformPrefabs[1];
+        return platformPrefabs[0];
     }
 }
