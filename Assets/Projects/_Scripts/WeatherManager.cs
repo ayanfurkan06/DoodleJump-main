@@ -20,6 +20,8 @@ public class WeatherManager : MonoBehaviour
         public Vector3 localPosition = new Vector3(0f, 0f, 10f);
         public Vector3 localRotation = Vector3.zero;
         public Vector3 localScale = Vector3.one;
+        public AudioClip stormSound;
+        [Range(0f, 1f)] public float stormVolume = 0.3f;
     }
 
     [Header("--- FIRTINA AYARLARI ---")]
@@ -48,6 +50,8 @@ public class WeatherManager : MonoBehaviour
     private GameObject currentActiveEffect = null;
     private int lastSelectedEffectIndex = -1;
     private bool wasWindActiveInLastFrame = false;
+    private AudioSource stormSource;
+    public UnityEngine.Audio.AudioMixerGroup stormMixer;
 
     void Start()
     {
@@ -72,6 +76,7 @@ public class WeatherManager : MonoBehaviour
 
         CheckStormStatus();
         HandleDynamicVisualEffect();
+        HandleStormSound();
     }
 
     void CheckStormStatus()
@@ -157,6 +162,36 @@ public class WeatherManager : MonoBehaviour
         }
 
         wasWindActiveInLastFrame = isWindActive;
+    }
+    void HandleStormSound()
+    {
+        if (stormSource == null)
+        {
+            stormSource = gameObject.AddComponent<AudioSource>();
+            stormSource.loop = true;
+            stormSource.playOnAwake = false;
+            stormSource.outputAudioMixerGroup = stormMixer;
+        }
+
+        AudioClip clip = null;
+        if (isWindActive && lastSelectedEffectIndex >= 0) clip = stormEffects[lastSelectedEffectIndex].stormSound;
+
+        bool muted = AudioManager.Instance != null && AudioManager.Instance.IsSFXMuted();
+        bool dead = playerCtrl != null && playerCtrl.IsDead();
+
+        if (clip == null || muted || dead || Time.timeScale == 0f)
+        {
+            if (stormSource.isPlaying) stormSource.Stop();
+            return;
+        }
+
+        stormSource.volume = stormEffects[lastSelectedEffectIndex].stormVolume;
+
+        if (stormSource.clip != clip || !stormSource.isPlaying)
+        {
+            stormSource.clip = clip;
+            stormSource.Play();
+        }
     }
 
     void FixedUpdate()

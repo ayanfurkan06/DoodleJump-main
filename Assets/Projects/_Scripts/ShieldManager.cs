@@ -101,6 +101,11 @@ public class ShieldManager : MonoBehaviour
     {
         currentShieldLevel = 0;
         shieldHealth = 0;
+        // Sahnede bekleyen 2. ve 3. seviye kalkanlarý sil
+        foreach (ShieldItem item in FindObjectsByType<ShieldItem>(FindObjectsSortMode.None))
+        {
+            if (item.shieldLevel > 1) Destroy(item.gameObject);
+        }
 
         // --- YENÝ EKLENEN: KALKAN KIRILMA SESÝ ---
         if (AudioManager.Instance != null)

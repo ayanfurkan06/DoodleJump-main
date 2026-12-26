@@ -2221,72 +2221,83 @@ MonoBehaviour:
   - phaseName: "1. F\u0131rt\u0131na"
     startScore: 50
     endScore: 100
-    windForce: 300
+    windForce: 100
   - phaseName: "2. F\u0131rt\u0131na"
     startScore: 150
     endScore: 200
-    windForce: 400
+    windForce: 120
   - phaseName: "3. F\u0131rt\u0131na"
     startScore: 250
     endScore: 300
-    windForce: 500
+    windForce: 140
   - phaseName: "4. F\u0131rt\u0131na"
     startScore: 350
     endScore: 400
-    windForce: 600
+    windForce: 160
   - phaseName: "5. F\u0131rt\u0131na"
     startScore: 450
     endScore: 500
-    windForce: 700
+    windForce: 175
   - phaseName: "6. F\u0131rt\u0131na"
     startScore: 550
     endScore: 600
-    windForce: 800
+    windForce: 190
   - phaseName: "7. F\u0131rt\u0131na"
     startScore: 650
     endScore: 700
-    windForce: 900
+    windForce: 205
   - phaseName: "8. F\u0131rt\u0131na"
     startScore: 750
     endScore: 800
-    windForce: 1000
+    windForce: 220
   - phaseName: "9. F\u0131rt\u0131na"
     startScore: 850
     endScore: 900
-    windForce: 1050
+    windForce: 235
   - phaseName: "10. F\u0131rt\u0131na"
     startScore: 950
     endScore: 1000
-    windForce: 1100
+    windForce: 250
   infiniteStormDuration: 100
   infiniteCalmDuration: 100
   windChangeSpeed: 3
   stormEffects:
-  - effectName: 
+  - effectName: "R\xFCzgar"
     prefab: {fileID: 3672702933696502384, guid: 9a50b57762b6e9f49b5c9df21fe09d55, type: 3}
     localPosition: {x: 0.82, y: -4.04, z: 10}
     localRotation: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
-  - effectName: 
+    stormSound: {fileID: 8300000, guid: 084239eccdc3b8a4e9932608c9f539e1, type: 3}
+    stormVolume: 1
+  - effectName: "Ya\u011Fmur"
     prefab: {fileID: 8819197106728830017, guid: 5d097a8c2fc05de4a92394b6f1664d6b, type: 3}
     localPosition: {x: 0, y: 0, z: 10}
     localRotation: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
-  - effectName: 
+    stormSound: {fileID: 8300000, guid: 1ff256360440ea046a81316d1b8a25bf, type: 3}
+    stormVolume: 0.2
+  - effectName: "R\xFCzgar"
     prefab: {fileID: 5753119197866499854, guid: 5d67810a1e2f5044b87b5ef6b9bef3cb, type: 3}
     localPosition: {x: -13.4, y: -0.4, z: 10}
     localRotation: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
-  - effectName: 
+    stormSound: {fileID: 8300000, guid: 084239eccdc3b8a4e9932608c9f539e1, type: 3}
+    stormVolume: 1
+  - effectName: "R\xFCzgar"
     prefab: {fileID: 2037017668829967106, guid: c4260f00532b21b4889953033a740b61, type: 3}
     localPosition: {x: -0.5, y: -7, z: 10}
     localRotation: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
-  - effectName: 
+    stormSound: {fileID: 8300000, guid: 084239eccdc3b8a4e9932608c9f539e1, type: 3}
+    stormVolume: 1
+  - effectName: "R\xFCzgar"
     prefab: {fileID: 1726517707664445504, guid: c9cb675292505dd44ae3842551027beb, type: 3}
     localPosition: {x: -13.14, y: -0.62, z: 10}
     localRotation: {x: 0, y: 0, z: 0}
     localScale: {x: 1, y: 1, z: 1}
+    stormSound: {fileID: 8300000, guid: 084239eccdc3b8a4e9932608c9f539e1, type: 3}
+    stormVolume: 1
+  stormMixer: {fileID: 24300002, guid: 74178a299d9ca31468372ee774795794, type: 2}
 --- !u!4 &1846089021
 Transform:
   m_ObjectHideFlags: 0

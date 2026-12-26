@@ -35,6 +35,7 @@ public class PlatformSpawner : MonoBehaviour
 
     private Vector3 spawnPosition = new Vector3();
     private bool lastWasBreaking = false;
+    private float lastSpringY = -1000f;
 
     void Start()
     {
@@ -64,31 +65,38 @@ public class PlatformSpawner : MonoBehaviour
         newPlatform.AddComponent<PlatformDestroyer>();
         SetMovingSpeed(newPlatform);
 
+        // Kırılan platformun üstüne hiçbir şey koyma
+        if (chosenPrefab == platformPrefabs[2]) return;
+
+        int tier = GetTier();
+        float[] springChance = { 2.2f, 3f, 4.3f, 5.8f, 7.2f };
+        float[] enemyChance = { 1.7f, 2.8f, 4.9f, 7.8f, 11.5f };
+        float[] fuelChance = { 0.9f, 1.15f, 1.45f, 1.7f, 1.8f };
+
         // --- YAY ÜRETİMİ ---
-        if (chosenPrefab == platformPrefabs[0] && Random.Range(0, 100) < 15)
+        if (chosenPrefab == platformPrefabs[0] && Random.value * 100f < springChance[tier])
         {
-            // Yeni springOffsetY değişkenini kullanıyoruz
             Vector3 springPos = new Vector3(newPlatform.transform.position.x, newPlatform.transform.position.y + springOffsetY, 0);
             GameObject spawnedSpring = Instantiate(springPrefab, springPos, Quaternion.identity);
             spawnedSpring.transform.SetParent(newPlatform.transform);
+            lastSpringY = spawnPosition.y;
         }
 
         TrySpawnShield(newPlatform);
 
-        // --- DÜŞMAN ÜRETİMİ ---
-        if (newPlatform.transform.childCount == 0 && Random.Range(0, 100) < 10)
+        // --- DÜŞMAN ÜRETİMİ (yayın üstündeki 35 birimde çıkmaz) ---
+        if (newPlatform.transform.childCount == 0 && spawnPosition.y > 60f
+            && spawnPosition.y - lastSpringY > 35f && Random.value * 100f < enemyChance[tier])
         {
-            // Yeni enemyOffsetY değişkenini kullanıyoruz
             Vector3 enemyPos = new Vector3(newPlatform.transform.position.x, newPlatform.transform.position.y + enemyOffsetY, 0);
             GameObject spawnedEnemy = Instantiate(enemyPrefab, enemyPos, Quaternion.identity);
             spawnedEnemy.transform.SetParent(newPlatform.transform);
         }
 
         // --- YAKIT ÜRETİMİ ---
-        if (newPlatform.transform.childCount == 0 && fuelPrefab != null && Random.value < fuelSpawnChance)
+        if (newPlatform.transform.childCount == 0 && fuelPrefab != null && Random.value * 100f < fuelChance[tier])
         {
-            // Yeni itemOffsetY değişkenini kullanıyoruz
-            Vector3 fuelPosition = new Vector3(newPlatform.transform.position.x, newPlatform.transform.position.y + itemOffsetY, spawnPosition.z);
+            Vector3 fuelPosition = new Vector3(newPlatform.transform.position.x, newPlatform.transform.position.y + itemOffsetY, 0);
             GameObject spawnedFuel = Instantiate(fuelPrefab, fuelPosition, Quaternion.identity);
             spawnedFuel.transform.SetParent(newPlatform.transform);
         }
@@ -97,7 +105,8 @@ public class PlatformSpawner : MonoBehaviour
     private void TrySpawnShield(GameObject platform)
     {
         if (platform.transform.childCount > 0) return;
-        if (Random.Range(0, 100) >= shieldSpawnChance) return;
+        float[] shieldChance = { 1.3f, 1.6f, 1.9f, 2.1f, 2.2f };
+        if (Random.value * 100f >= shieldChance[GetTier()]) return;
 
         int currentShield = 0;
         if (ShieldManager.Instance != null)

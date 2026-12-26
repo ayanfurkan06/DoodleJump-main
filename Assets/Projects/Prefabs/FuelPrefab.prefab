@@ -93,7 +93,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38838c1d8cd9cf54095544eb3501a0eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuelItem
-  fuelAmount: 15
+  fuelAmount: 40
 --- !u!114 &-7202599685845425674
 MonoBehaviour:
   m_ObjectHideFlags: 0
