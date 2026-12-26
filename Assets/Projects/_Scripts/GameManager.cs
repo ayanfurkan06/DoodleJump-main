@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
             }
         }
 
-        if (playerTransform.position.y < Camera.main.transform.position.y - 7f)
+        if (playerTransform.position.y < Camera.main.transform.position.y - Camera.main.orthographicSize - 0.5f)
         {
             GameOver();
         }
