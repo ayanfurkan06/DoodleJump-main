@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class BreakingPlatform : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class BreakingPlatform : MonoBehaviour
     public float pieceLifetime = 1f; // Parçalar kaç saniye sonra silinsin
 
     private bool isBroken = false;
+
+    // Parça görselleri burada saklanır, her seferinde yeniden oluşturulmaz
+    private static Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -53,8 +57,16 @@ public class BreakingPlatform : MonoBehaviour
         piece.transform.localScale = transform.lossyScale;
 
         SpriteRenderer pieceRenderer = piece.AddComponent<SpriteRenderer>();
-        pieceRenderer.sprite = Sprite.Create(source.texture, half, new Vector2(0.5f, 0.5f),
-                                             source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+
+        string key = source.name + "_" + side;
+        if (!cache.TryGetValue(key, out Sprite pieceSprite) || pieceSprite == null)
+        {
+            pieceSprite = Sprite.Create(source.texture, half, new Vector2(0.5f, 0.5f),
+                                        source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            cache[key] = pieceSprite;
+        }
+        pieceRenderer.sprite = pieceSprite;
+
         pieceRenderer.color = original.color;
         pieceRenderer.sharedMaterial = original.sharedMaterial;
         pieceRenderer.sortingLayerID = original.sortingLayerID;

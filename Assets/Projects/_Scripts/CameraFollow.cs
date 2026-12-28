@@ -8,7 +8,12 @@ public class CameraFollow : MonoBehaviour
 
     [Header("Sarsinti Ayarlari")]
     private Vector3 shakeOffset = Vector3.zero; // Sarsintidan kaynakli kayma miktari
-
+    void Start()
+    {
+        // Geniþ ekranlarda (tablet) oyun alanýna yakýnlaþ
+        Camera cam = GetComponent<Camera>();
+        cam.orthographicSize = Mathf.Min(8f, 4.7f / cam.aspect);
+    }
     void LateUpdate()
     {
         // Eger karakter atanmadiysa veya yoksa kodu calistirma
