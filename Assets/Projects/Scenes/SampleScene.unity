@@ -2375,43 +2375,43 @@ MonoBehaviour:
   - phaseName: "1. F\u0131rt\u0131na"
     startScore: 50
     endScore: 100
-    windForce: 100
+    windForce: 500
   - phaseName: "2. F\u0131rt\u0131na"
     startScore: 150
     endScore: 200
-    windForce: 120
+    windForce: 550
   - phaseName: "3. F\u0131rt\u0131na"
     startScore: 250
     endScore: 300
-    windForce: 140
+    windForce: 600
   - phaseName: "4. F\u0131rt\u0131na"
     startScore: 350
     endScore: 400
-    windForce: 160
+    windForce: 650
   - phaseName: "5. F\u0131rt\u0131na"
     startScore: 450
     endScore: 500
-    windForce: 175
+    windForce: 700
   - phaseName: "6. F\u0131rt\u0131na"
     startScore: 550
     endScore: 600
-    windForce: 190
+    windForce: 750
   - phaseName: "7. F\u0131rt\u0131na"
     startScore: 650
     endScore: 700
-    windForce: 205
+    windForce: 800
   - phaseName: "8. F\u0131rt\u0131na"
     startScore: 750
     endScore: 800
-    windForce: 220
+    windForce: 850
   - phaseName: "9. F\u0131rt\u0131na"
     startScore: 850
     endScore: 900
-    windForce: 235
+    windForce: 900
   - phaseName: "10. F\u0131rt\u0131na"
     startScore: 950
     endScore: 1000
-    windForce: 250
+    windForce: 950
   infiniteStormDuration: 100
   infiniteCalmDuration: 100
   windChangeSpeed: 3
